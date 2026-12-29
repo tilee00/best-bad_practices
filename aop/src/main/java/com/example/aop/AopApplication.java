@@ -15,22 +15,22 @@ public class AopApplication {
 		SpringApplication.run(AopApplication.class, args);
 	}
 
-	@Bean
-	CommandLineRunner run(ExchangeRateService service) {
-		return args -> {
-			long t1 = System.currentTimeMillis();
-			System.out.println("Call 1: " + service.getRate("USD", "MYR")
-					+ " (" + (System.currentTimeMillis() - t1) + " ms)");
-
-			long t2 = System.currentTimeMillis();
-			System.out.println("Call 2: " + service.getRate("USD", "MYR")
-					+ " (" + (System.currentTimeMillis() - t2) + " ms)");
-
-			long t3 = System.currentTimeMillis();
-			System.out.println("Call 3: " + service.getRate("USD", "SGD")
-					+ " (" + (System.currentTimeMillis() - t3) + " ms)");
-		};
-	}
+//	@Bean
+//	CommandLineRunner run(ExchangeRateService service) {
+//		return args -> {
+//			long t1 = System.currentTimeMillis();
+//			System.out.println("Call 1: " + service.getRate("USD", "MYR")
+//					+ " (" + (System.currentTimeMillis() - t1) + " ms)");
+//
+//			long t2 = System.currentTimeMillis();
+//			System.out.println("Call 2: " + service.getRate("USD", "MYR")
+//					+ " (" + (System.currentTimeMillis() - t2) + " ms)");
+//
+//			long t3 = System.currentTimeMillis();
+//			System.out.println("Call 3: " + service.getRate("USD", "SGD")
+//					+ " (" + (System.currentTimeMillis() - t3) + " ms)");
+//		};
+//	}
 
 //	@Bean
 //    CommandLineRunner run(FlakyService service) {
