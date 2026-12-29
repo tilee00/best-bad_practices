@@ -1,11 +1,11 @@
 package com.example.aop.web.rest;
 
-import com.example.aop.dto.product.ProductReq;
+import com.example.aop.dto.ApiResponse;
+import com.example.aop.dto.record.Order;
 import com.example.aop.service.IProductService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -16,11 +16,9 @@ public class ProductController {
 
     private final IProductService iService;
 
-    // @RequireRole(Role.ADMIN), @AuditLog(action = "CREATE_PRODUCT")
     @PostMapping
-    public ResponseEntity<Void> create(@RequestBody ProductReq productReq) {
-//        iService.saveAboutUs(productReq);
-        return ResponseEntity.ok().body(null);
+    public ResponseEntity<ApiResponse<Order>> create() {
+        return iService.checkout(1L).toResponseEntity();
     }
 
 }

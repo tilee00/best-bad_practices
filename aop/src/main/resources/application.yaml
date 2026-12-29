@@ -29,3 +29,7 @@ spring:
           max-active: 8 # Maximum active connections
           max-idle: 8   # Maximum idle connections in the pool
           min-idle: 0   # Minimum idle connections in the pool
+
+  mvc:
+    servlet:
+      path: /my/bd_aop
