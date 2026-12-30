@@ -21,6 +21,10 @@ public class AuditLogRepository {
         return List.copyOf(entries);
     }
 
+    /*
+     * a tamper-evidence check: if someone later alters a stored field, recomputing
+     * the digest won't match the stored proof.
+     */
     public static String digest(String raw) {
         try {
             MessageDigest md = MessageDigest.getInstance("SHA-256");
